@@ -4,19 +4,29 @@ from __future__ import annotations
 
 import argparse
 import io
+import logging
 import os
-import sys
 from pathlib import Path
+import re
+import sys
+import time
 from typing import Annotated, Generic, Optional, TypeVar
 
 from dotenv import load_dotenv
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 import pymupdf
 
+logger = logging.getLogger(__name__)
+
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
+FALLBACK_MODEL = "gemini-3.5-flash"
+RETRY_BACKOFF_SECONDS = (2, 4)
+TRANSIENT_STATUS_CODES = {429, 503}
+TRANSIENT_STATUS_NAMES = {"RESOURCE_EXHAUSTED", "UNAVAILABLE"}
+_TRANSIENT_MSG_RE = re.compile(r"\b(503|429|UNAVAILABLE|RESOURCE_EXHAUSTED)\b", re.IGNORECASE)
 MAX_INLINE_BYTES = 18 * 1024 * 1024
 PDF_DPI = 200
 MIME_TYPES = {
@@ -121,8 +131,8 @@ def _load_api_key() -> str:
     return api_key
 
 
-def _prepare_pdf_part(pdf_path: Path) -> types.Part:
-    """Render the first page of a PDF at 200 DPI into an in-memory PNG Part."""
+def render_pdf_first_page_png(pdf_path: Path, dpi: int = PDF_DPI) -> bytes:
+    """Render the first page of a PDF at the requested DPI into PNG bytes."""
     try:
         with pymupdf.open(pdf_path) as doc:
             if not doc.is_pdf:
@@ -131,13 +141,40 @@ def _prepare_pdf_part(pdf_path: Path) -> types.Part:
                 raise ValueError(f"Encrypted PDF files are not supported: {pdf_path}")
             if doc.page_count < 1:
                 raise ValueError(f"PDF file contains no pages: {pdf_path}")
-            pixmap = doc[0].get_pixmap(dpi=PDF_DPI)
-            return types.Part.from_bytes(
-                data=pixmap.tobytes("png"),
-                mime_type="image/png",
-            )
+            pixmap = doc[0].get_pixmap(dpi=dpi)
+            return pixmap.tobytes("png")
     except (pymupdf.FileDataError, RuntimeError) as exc:
         raise ValueError(f"Unsupported or invalid PDF file: {pdf_path}") from exc
+
+
+def render_invoice_as_png(file_path: Path) -> bytes:
+    """Render an invoice PDF or image (EXIF-normalized) into PNG bytes."""
+    if not file_path.exists():
+        raise FileNotFoundError(f"Invoice file not found: {file_path}")
+    if not file_path.is_file():
+        raise ValueError(f"Path is not a file: {file_path}")
+
+    if file_path.suffix.lower() == ".pdf":
+        return render_pdf_first_page_png(file_path)
+
+    try:
+        with Image.open(file_path) as img:
+            transposed = ImageOps.exif_transpose(img)
+            if transposed.mode not in ("RGB", "RGBA", "L"):
+                transposed = transposed.convert("RGB")
+            buffer = io.BytesIO()
+            transposed.save(buffer, format="PNG")
+            return buffer.getvalue()
+    except UnidentifiedImageError as exc:
+        raise ValueError(f"Unsupported or invalid image file: {file_path}") from exc
+
+
+def _prepare_pdf_part(pdf_path: Path) -> types.Part:
+    """Render the first page of a PDF at 200 DPI into an in-memory PNG Part."""
+    return types.Part.from_bytes(
+        data=render_pdf_first_page_png(pdf_path),
+        mime_type="image/png",
+    )
 
 
 def _prepare_image_part(image_path: Path) -> types.Part:
@@ -174,29 +211,77 @@ def _prepare_image_part(image_path: Path) -> types.Part:
         raise ValueError(f"Unsupported or invalid image file: {image_path}") from exc
 
 
+def _is_transient_api_error(exc: Exception) -> bool:
+    """Return True for transient 503 UNAVAILABLE or 429 RESOURCE_EXHAUSTED Gemini errors."""
+    if isinstance(exc, errors.APIError):
+        if exc.code in TRANSIENT_STATUS_CODES:
+            return True
+        if (exc.status or "").upper() in TRANSIENT_STATUS_NAMES:
+            return True
+        if exc.code:
+            return False
+    return bool(_TRANSIENT_MSG_RE.search(str(exc)))
+
+
+def _generate_with_retries(
+    client: genai.Client,
+    image_part: types.Part,
+    model: str,
+) -> InvoiceExtraction:
+    """Call Gemini generate_content with exponential backoff retries on 503/429 errors."""
+    config = types.GenerateContentConfig(
+        temperature=0.0,
+        response_mime_type="application/json",
+        response_schema=InvoiceExtraction,
+    )
+    max_attempts = len(RETRY_BACKOFF_SECONDS) + 1
+    for attempt in range(max_attempts):
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=[image_part, EXTRACTION_PROMPT],
+                config=config,
+            )
+            if isinstance(response.parsed, InvoiceExtraction):
+                return response.parsed
+            if response.text:
+                return InvoiceExtraction.model_validate_json(response.text)
+            raise RuntimeError("Gemini API returned an empty response.")
+        except Exception as exc:
+            if not _is_transient_api_error(exc) or attempt >= len(RETRY_BACKOFF_SECONDS):
+                raise
+            delay = RETRY_BACKOFF_SECONDS[attempt]
+            logger.warning(
+                "Transient Gemini error on %s (%s); retrying in %ss (attempt %d/%d).",
+                model,
+                exc,
+                delay,
+                attempt + 1,
+                max_attempts,
+            )
+            time.sleep(delay)
+
+    raise RuntimeError(f"Exhausted retries for model {model}.")  # pragma: no cover
+
+
 def extract_invoice(image_path: str | Path, model: str = DEFAULT_MODEL) -> InvoiceExtraction:
     """Extract structured invoice fields, confidences, and bounding boxes from an image."""
     api_key = _load_api_key()
     image_part = _prepare_image_part(Path(image_path))
-
     client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(
-        model=model,
-        contents=[image_part, EXTRACTION_PROMPT],
-        config=types.GenerateContentConfig(
-            temperature=0.0,
-            response_mime_type="application/json",
-            response_schema=InvoiceExtraction,
-        ),
-    )
 
-    if isinstance(response.parsed, InvoiceExtraction):
-        return response.parsed
-
-    if response.text:
-        return InvoiceExtraction.model_validate_json(response.text)
-
-    raise RuntimeError("Gemini API returned an empty response.")
+    try:
+        return _generate_with_retries(client, image_part, model)
+    except Exception as exc:
+        if model == DEFAULT_MODEL and _is_transient_api_error(exc):
+            logger.warning(
+                "Model %s remained unavailable after retries (%s); falling back to %s.",
+                model,
+                exc,
+                FALLBACK_MODEL,
+            )
+            return _generate_with_retries(client, image_part, FALLBACK_MODEL)
+        raise
 
 
 def main(argv: Optional[list[str]] = None) -> int:
