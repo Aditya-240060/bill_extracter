@@ -14,9 +14,11 @@ from google import genai
 from google.genai import types
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
+import pymupdf
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 MAX_INLINE_BYTES = 18 * 1024 * 1024
+PDF_DPI = 200
 MIME_TYPES = {
     "JPEG": "image/jpeg",
     "PNG": "image/png",
@@ -119,12 +121,34 @@ def _load_api_key() -> str:
     return api_key
 
 
+def _prepare_pdf_part(pdf_path: Path) -> types.Part:
+    """Render the first page of a PDF at 200 DPI into an in-memory PNG Part."""
+    try:
+        with pymupdf.open(pdf_path) as doc:
+            if not doc.is_pdf:
+                raise ValueError(f"Unsupported or invalid PDF file: {pdf_path}")
+            if doc.needs_pass:
+                raise ValueError(f"Encrypted PDF files are not supported: {pdf_path}")
+            if doc.page_count < 1:
+                raise ValueError(f"PDF file contains no pages: {pdf_path}")
+            pixmap = doc[0].get_pixmap(dpi=PDF_DPI)
+            return types.Part.from_bytes(
+                data=pixmap.tobytes("png"),
+                mime_type="image/png",
+            )
+    except (pymupdf.FileDataError, RuntimeError) as exc:
+        raise ValueError(f"Unsupported or invalid PDF file: {pdf_path}") from exc
+
+
 def _prepare_image_part(image_path: Path) -> types.Part:
-    """Validate an image file and build a Gemini inline-data Part with correct orientation."""
+    """Validate an image or PDF file and build a Gemini inline-data Part."""
     if not image_path.exists():
         raise FileNotFoundError(f"Image file not found: {image_path}")
     if not image_path.is_file():
         raise ValueError(f"Path is not a file: {image_path}")
+
+    if image_path.suffix.lower() == ".pdf":
+        return _prepare_pdf_part(image_path)
 
     try:
         with Image.open(image_path) as img:
