@@ -1,0 +1,2614 @@
+{
+  "evaluated_at": "2026-12-07T15:59:32.185854+00:00",
+  "model": "gemini-3.5-flash",
+  "eval_dir": "/home/aditya-ahirwar/bill_extracter/data/eval_bills",
+  "summary": {
+    "total_bills": 15,
+    "per_field_accuracy": {
+      "vendor_name": {
+        "correct": 15,
+        "total": 15,
+        "accuracy": 1.0
+      },
+      "invoice_date": {
+        "correct": 15,
+        "total": 15,
+        "accuracy": 1.0
+      },
+      "invoice_number": {
+        "correct": 15,
+        "total": 15,
+        "accuracy": 1.0
+      },
+      "tax_id": {
+        "correct": 15,
+        "total": 15,
+        "accuracy": 1.0
+      },
+      "subtotal": {
+        "correct": 15,
+        "total": 15,
+        "accuracy": 1.0
+      },
+      "tax_amount": {
+        "correct": 15,
+        "total": 15,
+        "accuracy": 1.0
+      },
+      "total_amount": {
+        "correct": 15,
+        "total": 15,
+        "accuracy": 1.0
+      }
+    },
+    "auto_approved_count": 12,
+    "auto_approval_rate": 0.8,
+    "expected_invalid_count": 3,
+    "caught_invalid_count": 3,
+    "validation_catch_rate": 1.0,
+    "average_latency_seconds": 16.9397
+  },
+  "results": [
+    {
+      "filename": "eval_01_apex_cloud.png",
+      "layout": "modern_corporate",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 10.7019,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Apex Cloud Solutions Pvt Ltd",
+        "invoice_date": "2026-10-15",
+        "invoice_number": "INV-2026-0101",
+        "tax_id": "29AABCA1234D1Z5",
+        "subtotal": 30000.0,
+        "tax_amount": 5400.0,
+        "total_amount": 35400.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Apex Cloud Solutions Pvt Ltd",
+        "invoice_date": "2026-10-15",
+        "invoice_number": "INV-2026-0101",
+        "tax_id": "29AABCA1234D1Z5",
+        "subtotal": 30000.0,
+        "tax_amount": 5400.0,
+        "total_amount": 35400.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Apex Cloud Solutions Pvt Ltd",
+          "confidence": 0.99,
+          "bounding_box": [
+            31,
+            52,
+            53,
+            582
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-10-15",
+          "confidence": 0.99,
+          "bounding_box": [
+            184,
+            818,
+            196,
+            928
+          ]
+        },
+        "invoice_number": {
+          "value": "INV-2026-0101",
+          "confidence": 0.99,
+          "bounding_box": [
+            154,
+            785,
+            166,
+            928
+          ]
+        },
+        "tax_id": {
+          "value": "29AABCA1234D1Z5",
+          "confidence": 0.98,
+          "bounding_box": [
+            203,
+            218,
+            216,
+            405
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Cloud Compute Cluster (Monthly)",
+              "quantity": 2.0,
+              "unit_price": 12500.0,
+              "total": 25000.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                315,
+                72,
+                330,
+                928
+              ]
+            },
+            {
+              "description": "Managed PostgreSQL Storage",
+              "quantity": 1.0,
+              "unit_price": 4000.0,
+              "total": 4000.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                355,
+                72,
+                369,
+                928
+              ]
+            },
+            {
+              "description": "Dedicated Static IP Block",
+              "quantity": 4.0,
+              "unit_price": 250.0,
+              "total": 1000.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                394,
+                72,
+                408,
+                928
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            268,
+            52,
+            422,
+            948
+          ]
+        },
+        "subtotal": {
+          "value": 30000.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            466,
+            820,
+            479,
+            928
+          ]
+        },
+        "tax_amount": {
+          "value": 5400.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            498,
+            833,
+            511,
+            928
+          ]
+        },
+        "total_amount": {
+          "value": 35400.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            547,
+            797,
+            561,
+            928
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_02_bharat_hardware.png",
+      "layout": "classic_boxed",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 15.3452,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Bharat Industrial Hardware",
+        "invoice_date": "12/09/2026",
+        "invoice_number": "BIH-8842",
+        "tax_id": "27AADCS8765M1ZV",
+        "subtotal": 7800.0,
+        "tax_amount": 1404.0,
+        "total_amount": 9204.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Bharat Industrial Hardware",
+        "invoice_date": "2026-09-12",
+        "invoice_number": "BIH-8842",
+        "tax_id": "27AADCS8765M1ZV",
+        "subtotal": 7800.0,
+        "tax_amount": 1404.0,
+        "total_amount": 9204.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Bharat Industrial Hardware",
+          "confidence": 0.99,
+          "bounding_box": [
+            88,
+            57,
+            107,
+            426
+          ]
+        },
+        "invoice_date": {
+          "value": "12/09/2026",
+          "confidence": 0.99,
+          "bounding_box": [
+            122,
+            672,
+            134,
+            771
+          ]
+        },
+        "invoice_number": {
+          "value": "BIH-8842",
+          "confidence": 0.99,
+          "bounding_box": [
+            92,
+            668,
+            105,
+            755
+          ]
+        },
+        "tax_id": {
+          "value": "27AADCS8765M1ZV",
+          "confidence": 0.99,
+          "bounding_box": [
+            162,
+            131,
+            175,
+            321
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Stainless Steel Fasteners Box",
+              "quantity": 10.0,
+              "unit_price": 350.0,
+              "total": 3500.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                276,
+                56,
+                292,
+                948
+              ]
+            },
+            {
+              "description": "Industrial Torque Wrench",
+              "quantity": 2.0,
+              "unit_price": 1800.0,
+              "total": 3600.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                316,
+                56,
+                332,
+                948
+              ]
+            },
+            {
+              "description": "Safety Gloves (Pack of 12)",
+              "quantity": 3.0,
+              "unit_price": 400.0,
+              "total": 1200.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                356,
+                56,
+                372,
+                948
+              ]
+            },
+            {
+              "description": "Trade Volume Discount (-500)",
+              "quantity": 1.0,
+              "unit_price": -500.0,
+              "total": -500.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                396,
+                56,
+                412,
+                948
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            230,
+            38,
+            424,
+            962
+          ]
+        },
+        "subtotal": {
+          "value": 7800.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            471,
+            846,
+            484,
+            943
+          ]
+        },
+        "tax_amount": {
+          "value": 1404.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            503,
+            845,
+            517,
+            944
+          ]
+        },
+        "total_amount": {
+          "value": 9204.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            554,
+            831,
+            569,
+            943
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_03_pixel_studio.png",
+      "layout": "minimalist_studio",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 9.8357,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "PixelCraft Design Studio",
+        "invoice_date": "2026-10-24",
+        "invoice_number": "PCS-2026-44",
+        "tax_id": "07AAACH7409R1Z2",
+        "subtotal": 25000.0,
+        "tax_amount": 4500.0,
+        "total_amount": 29500.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "PixelCraft Design Studio",
+        "invoice_date": "2026-10-24",
+        "invoice_number": "PCS-2026-44",
+        "tax_id": "07AAACH7409R1Z2",
+        "subtotal": 25000.0,
+        "tax_amount": 4500.0,
+        "total_amount": 29500.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "PixelCraft Design Studio",
+          "confidence": 0.99,
+          "bounding_box": [
+            55,
+            70,
+            77,
+            483
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-10-24",
+          "confidence": 0.98,
+          "bounding_box": [
+            114,
+            813,
+            127,
+            929
+          ]
+        },
+        "invoice_number": {
+          "value": "PCS-2026-44",
+          "confidence": 0.99,
+          "bounding_box": [
+            90,
+            795,
+            103,
+            930
+          ]
+        },
+        "tax_id": {
+          "value": "07AAACH7409R1Z2",
+          "confidence": 0.99,
+          "bounding_box": [
+            112,
+            147,
+            125,
+            344
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "UI/UX Wireframe Sprint",
+              "quantity": 1.0,
+              "unit_price": 18000.0,
+              "total": 18000.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                273,
+                70,
+                288,
+                930
+              ]
+            },
+            {
+              "description": "Design System Tokens & Icons",
+              "quantity": 1.0,
+              "unit_price": 7000.0,
+              "total": 7000.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                320,
+                70,
+                335,
+                930
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            235,
+            70,
+            336,
+            931
+          ]
+        },
+        "subtotal": {
+          "value": 25000.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            393,
+            825,
+            407,
+            930
+          ]
+        },
+        "tax_amount": {
+          "value": 4500.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            425,
+            839,
+            439,
+            930
+          ]
+        },
+        "total_amount": {
+          "value": 29500.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            470,
+            804,
+            484,
+            930
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_04_spice_garden_pos.png",
+      "layout": "thermal_receipt",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 15.0541,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "SPICE GARDEN KITCHEN",
+        "invoice_date": "2026-11-03",
+        "invoice_number": "POS-99104",
+        "tax_id": "33AAACB2894G1Z8",
+        "subtotal": 1300.0,
+        "tax_amount": 65.0,
+        "total_amount": 1365.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Spice Garden Kitchen",
+        "invoice_date": "2026-11-03",
+        "invoice_number": "POS-99104",
+        "tax_id": "33AAACB2894G1Z8",
+        "subtotal": 1300.0,
+        "tax_amount": 65.0,
+        "total_amount": 1365.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "SPICE GARDEN KITCHEN",
+          "confidence": 0.99,
+          "bounding_box": [
+            44,
+            275,
+            63,
+            727
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-11-03",
+          "confidence": 0.99,
+          "bounding_box": [
+            177,
+            252,
+            189,
+            411
+          ]
+        },
+        "invoice_number": {
+          "value": "POS-99104",
+          "confidence": 0.99,
+          "bounding_box": [
+            151,
+            252,
+            163,
+            394
+          ]
+        },
+        "tax_id": {
+          "value": "33AAACB2894G1Z8",
+          "confidence": 0.99,
+          "bounding_box": [
+            101,
+            439,
+            113,
+            676
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Masala Dosa Platter",
+              "quantity": 3.0,
+              "unit_price": 180.0,
+              "total": 540.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                253,
+                75,
+                285,
+                925
+              ]
+            },
+            {
+              "description": "Paneer Tikka Masala",
+              "quantity": 2.0,
+              "unit_price": 320.0,
+              "total": 640.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                304,
+                75,
+                336,
+                925
+              ]
+            },
+            {
+              "description": "Filter Coffee",
+              "quantity": 4.0,
+              "unit_price": 60.0,
+              "total": 240.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                356,
+                75,
+                387,
+                925
+              ]
+            },
+            {
+              "description": "Loyalty Coupon Discount Adjustment",
+              "quantity": null,
+              "unit_price": null,
+              "total": -120.0,
+              "confidence": 0.98,
+              "bounding_box": [
+                407,
+                75,
+                438,
+                925
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            253,
+            75,
+            438,
+            925
+          ]
+        },
+        "subtotal": {
+          "value": 1300.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            483,
+            792,
+            497,
+            925
+          ]
+        },
+        "tax_amount": {
+          "value": 65.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            510,
+            840,
+            523,
+            925
+          ]
+        },
+        "total_amount": {
+          "value": 1365.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            568,
+            739,
+            587,
+            925
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_05_deccan_logistics.png",
+      "layout": "wholesale_ledger",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 39.2181,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Deccan Freight & Logistics",
+        "invoice_date": "2026-11-05",
+        "invoice_number": "DFL/26/771",
+        "tax_id": "24AABCU9603R1ZM",
+        "subtotal": 14000.0,
+        "tax_amount": 1680.0,
+        "total_amount": 15680.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Deccan Freight & Logistics",
+        "invoice_date": "2026-11-05",
+        "invoice_number": "DFL/26/771",
+        "tax_id": "24AABCU9603R1ZM",
+        "subtotal": 14000.0,
+        "tax_amount": 1680.0,
+        "total_amount": 15680.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Deccan Freight & Logistics",
+          "confidence": 0.99,
+          "bounding_box": [
+            44,
+            53,
+            66,
+            455
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-11-05",
+          "confidence": 0.99,
+          "bounding_box": [
+            98,
+            725,
+            110,
+            824
+          ]
+        },
+        "invoice_number": {
+          "value": "DFL/26/771",
+          "confidence": 0.99,
+          "bounding_box": [
+            76,
+            733,
+            88,
+            830
+          ]
+        },
+        "tax_id": {
+          "value": "24AABCU9603R1ZM",
+          "confidence": 0.99,
+          "bounding_box": [
+            94,
+            117,
+            106,
+            287
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Interstate Pallet Freight",
+              "quantity": 4.0,
+              "unit_price": 2200.0,
+              "total": 8800.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                230,
+                70,
+                246,
+                940
+              ]
+            },
+            {
+              "description": "Cold Chain Packaging",
+              "quantity": 6.0,
+              "unit_price": 450.0,
+              "total": 2700.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                269,
+                70,
+                285,
+                940
+              ]
+            },
+            {
+              "description": "Warehouse Handling Fee",
+              "quantity": 1.0,
+              "unit_price": 1500.0,
+              "total": 1500.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                308,
+                70,
+                324,
+                940
+              ]
+            },
+            {
+              "description": "GPS Transit Insurance",
+              "quantity": 1.0,
+              "unit_price": 600.0,
+              "total": 600.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                347,
+                70,
+                363,
+                940
+              ]
+            },
+            {
+              "description": "Fuel Surcharge",
+              "quantity": 1.0,
+              "unit_price": 400.0,
+              "total": 400.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                386,
+                70,
+                402,
+                940
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            186,
+            53,
+            414,
+            956
+          ]
+        },
+        "subtotal": {
+          "value": 14000.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            458,
+            844,
+            473,
+            940
+          ]
+        },
+        "tax_amount": {
+          "value": 1680.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            489,
+            853,
+            503,
+            940
+          ]
+        },
+        "total_amount": {
+          "value": 15680.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            540,
+            826,
+            556,
+            940
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_06_nordic_saas.png",
+      "layout": "minimalist_studio",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 10.652,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Nordic Analytics GmbH",
+        "invoice_date": "2026-08-19",
+        "invoice_number": "EU-2026-309",
+        "tax_id": "DE123456789",
+        "subtotal": 300.0,
+        "tax_amount": 57.0,
+        "total_amount": 357.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Nordic Analytics GmbH",
+        "invoice_date": "2026-08-19",
+        "invoice_number": "EU-2026-309",
+        "tax_id": "DE123456789",
+        "subtotal": 300.0,
+        "tax_amount": 57.0,
+        "total_amount": 357.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Nordic Analytics GmbH",
+          "confidence": 0.99,
+          "bounding_box": [
+            56,
+            70,
+            76,
+            457
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-08-19",
+          "confidence": 0.99,
+          "bounding_box": [
+            114,
+            825,
+            126,
+            930
+          ]
+        },
+        "invoice_number": {
+          "value": "EU-2026-309",
+          "confidence": 0.99,
+          "bounding_box": [
+            90,
+            800,
+            102,
+            930
+          ]
+        },
+        "tax_id": {
+          "value": "DE123456789",
+          "confidence": 0.99,
+          "bounding_box": [
+            112,
+            149,
+            123,
+            288
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Team Analytics Seats",
+              "quantity": 5.0,
+              "unit_price": 49.0,
+              "total": 245.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                272,
+                70,
+                287,
+                930
+              ]
+            },
+            {
+              "description": "Data Warehouse Connector",
+              "quantity": 1.0,
+              "unit_price": 100.0,
+              "total": 100.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                320,
+                70,
+                334,
+                930
+              ]
+            },
+            {
+              "description": "Startup Partner Discount",
+              "quantity": 1.0,
+              "unit_price": -45.0,
+              "total": -45.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                368,
+                70,
+                381,
+                930
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            235,
+            70,
+            381,
+            930
+          ]
+        },
+        "subtotal": {
+          "value": 300.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            440,
+            848,
+            453,
+            930
+          ]
+        },
+        "tax_amount": {
+          "value": 57.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            471,
+            860,
+            483,
+            930
+          ]
+        },
+        "total_amount": {
+          "value": 357.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            517,
+            830,
+            532,
+            930
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_07_sunrise_pharma.png",
+      "layout": "classic_boxed",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 20.0698,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Sunrise Medical Distributors",
+        "invoice_date": "2026-07-28",
+        "invoice_number": "SMD-5519",
+        "tax_id": "19AAACP3682N1Z4",
+        "subtotal": 9000.0,
+        "tax_amount": 1080.0,
+        "total_amount": 10080.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Sunrise Medical Distributors",
+        "invoice_date": "2026-07-28",
+        "invoice_number": "SMD-5519",
+        "tax_id": "19AAACP3682N1Z4",
+        "subtotal": 9000.0,
+        "tax_amount": 1080.0,
+        "total_amount": 10080.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Sunrise Medical Distributors",
+          "confidence": 0.99,
+          "bounding_box": [
+            88,
+            59,
+            107,
+            437
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-07-28",
+          "confidence": 0.99,
+          "bounding_box": [
+            121,
+            672,
+            133,
+            773
+          ]
+        },
+        "invoice_number": {
+          "value": "SMD-5519",
+          "confidence": 0.99,
+          "bounding_box": [
+            93,
+            668,
+            105,
+            767
+          ]
+        },
+        "tax_id": {
+          "value": "19AAACP3682N1Z4",
+          "confidence": 0.99,
+          "bounding_box": [
+            162,
+            131,
+            173,
+            316
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Surgical Masks (Box of 100)",
+              "quantity": 8.0,
+              "unit_price": 250.0,
+              "total": 2000.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                263,
+                39,
+                303,
+                963
+              ]
+            },
+            {
+              "description": "Hand Sanitizer 5L Can",
+              "quantity": 4.0,
+              "unit_price": 650.0,
+              "total": 2600.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                303,
+                39,
+                344,
+                963
+              ]
+            },
+            {
+              "description": "Digital Infrared Thermometer",
+              "quantity": 2.0,
+              "unit_price": 1200.0,
+              "total": 2400.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                344,
+                39,
+                384,
+                963
+              ]
+            },
+            {
+              "description": "Sterile Gauze Rolls",
+              "quantity": 10.0,
+              "unit_price": 80.0,
+              "total": 800.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                384,
+                39,
+                424,
+                963
+              ]
+            },
+            {
+              "description": "First Aid Kit Refill",
+              "quantity": 2.0,
+              "unit_price": 600.0,
+              "total": 1200.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                424,
+                39,
+                464,
+                963
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            229,
+            39,
+            464,
+            963
+          ]
+        },
+        "subtotal": {
+          "value": 9000.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            511,
+            856,
+            524,
+            944
+          ]
+        },
+        "tax_amount": {
+          "value": 1080.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            544,
+            856,
+            557,
+            944
+          ]
+        },
+        "total_amount": {
+          "value": 10080.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            593,
+            826,
+            607,
+            943
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_08_metro_office_mart.png",
+      "layout": "modern_corporate",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 11.1235,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Metro Office Mart",
+        "invoice_date": "2026-09-30",
+        "invoice_number": "MOM-2026-812",
+        "tax_id": "06AABCT3518Q1Z1",
+        "subtotal": 12000.0,
+        "tax_amount": 2160.0,
+        "total_amount": 14160.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Metro Office Mart",
+        "invoice_date": "2026-09-30",
+        "invoice_number": "MOM-2026-812",
+        "tax_id": "06AABCT3518Q1Z1",
+        "subtotal": 12000.0,
+        "tax_amount": 2160.0,
+        "total_amount": 14160.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Metro Office Mart",
+          "confidence": 0.99,
+          "bounding_box": [
+            31,
+            52,
+            51,
+            374
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-09-30",
+          "confidence": 0.99,
+          "bounding_box": [
+            185,
+            818,
+            196,
+            929
+          ]
+        },
+        "invoice_number": {
+          "value": "MOM-2026-812",
+          "confidence": 0.99,
+          "bounding_box": [
+            155,
+            782,
+            166,
+            927
+          ]
+        },
+        "tax_id": {
+          "value": "06AABCT3518Q1Z1",
+          "confidence": 0.98,
+          "bounding_box": [
+            204,
+            218,
+            217,
+            403
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "A4 Copier Paper Ream (Box)",
+              "quantity": 5.0,
+              "unit_price": 1100.0,
+              "total": 5500.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                315,
+                71,
+                330,
+                930
+              ]
+            },
+            {
+              "description": "Laser Printer Toner Cartridge",
+              "quantity": 2.0,
+              "unit_price": 2400.0,
+              "total": 4800.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                355,
+                71,
+                370,
+                930
+              ]
+            },
+            {
+              "description": "Ergonomic Desk Lamp",
+              "quantity": 1.0,
+              "unit_price": 1950.0,
+              "total": 1950.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                395,
+                71,
+                409,
+                930
+              ]
+            },
+            {
+              "description": "Corporate Rebate",
+              "quantity": null,
+              "unit_price": null,
+              "total": -250.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                433,
+                71,
+                447,
+                929
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            268,
+            52,
+            461,
+            948
+          ]
+        },
+        "subtotal": {
+          "value": 12000.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            507,
+            820,
+            520,
+            929
+          ]
+        },
+        "tax_amount": {
+          "value": 2160.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            538,
+            834,
+            551,
+            929
+          ]
+        },
+        "total_amount": {
+          "value": 14160.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            587,
+            796,
+            602,
+            929
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_09_cascade_consulting.png",
+      "layout": "modern_corporate",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 14.5545,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Cascade Advisory LLC",
+        "invoice_date": "2026-11-18",
+        "invoice_number": "CAC-1104",
+        "tax_id": "12-3456789",
+        "subtotal": 2400.0,
+        "tax_amount": 198.0,
+        "total_amount": 2598.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Cascade Advisory LLC",
+        "invoice_date": "2026-11-18",
+        "invoice_number": "CAC-1104",
+        "tax_id": "12-3456789",
+        "subtotal": 2400.0,
+        "tax_amount": 198.0,
+        "total_amount": 2598.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Cascade Advisory LLC",
+          "confidence": 0.99,
+          "bounding_box": [
+            31,
+            52,
+            54,
+            449
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-11-18",
+          "confidence": 0.98,
+          "bounding_box": [
+            185,
+            801,
+            198,
+            928
+          ]
+        },
+        "invoice_number": {
+          "value": "CAC-1104",
+          "confidence": 0.99,
+          "bounding_box": [
+            155,
+            835,
+            168,
+            930
+          ]
+        },
+        "tax_id": {
+          "value": "12-3456789",
+          "confidence": 0.95,
+          "bounding_box": [
+            204,
+            192,
+            217,
+            307
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Security Architecture Audit",
+              "quantity": 12.0,
+              "unit_price": 150.0,
+              "total": 1800.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                316,
+                71,
+                331,
+                929
+              ]
+            },
+            {
+              "description": "SOC2 Readiness Workshop",
+              "quantity": 4.0,
+              "unit_price": 150.0,
+              "total": 600.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                355,
+                71,
+                370,
+                930
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            268,
+            52,
+            384,
+            948
+          ]
+        },
+        "subtotal": {
+          "value": 2400.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            428,
+            833,
+            441,
+            929
+          ]
+        },
+        "tax_amount": {
+          "value": 198.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            459,
+            850,
+            471,
+            929
+          ]
+        },
+        "total_amount": {
+          "value": 2598.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            508,
+            810,
+            524,
+            928
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_10_greenleaf_grocers.png",
+      "layout": "thermal_receipt",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 13.5399,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "GREENLEAF FRESH MART",
+        "invoice_date": "2026-11-25",
+        "invoice_number": "GFM-4082",
+        "tax_id": null,
+        "subtotal": 1800.0,
+        "tax_amount": 90.0,
+        "total_amount": 1890.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Greenleaf Fresh Mart",
+        "invoice_date": "2026-11-25",
+        "invoice_number": "GFM-4082",
+        "tax_id": null,
+        "subtotal": 1800.0,
+        "tax_amount": 90.0,
+        "total_amount": 1890.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "GREENLEAF FRESH MART",
+          "confidence": 0.99,
+          "bounding_box": [
+            44,
+            276,
+            62,
+            729
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-11-25",
+          "confidence": 0.99,
+          "bounding_box": [
+            150,
+            252,
+            163,
+            411
+          ]
+        },
+        "invoice_number": {
+          "value": "GFM-4082",
+          "confidence": 0.99,
+          "bounding_box": [
+            126,
+            232,
+            138,
+            377
+          ]
+        },
+        "tax_id": {
+          "value": null,
+          "confidence": 0.0,
+          "bounding_box": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Organic Basmati Rice 5kg",
+              "quantity": 1.0,
+              "unit_price": 540.0,
+              "total": 540.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                228,
+                75,
+                260,
+                924
+              ]
+            },
+            {
+              "description": "Cold Pressed Groundnut Oil",
+              "quantity": 2.0,
+              "unit_price": 320.0,
+              "total": 640.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                278,
+                75,
+                310,
+                924
+              ]
+            },
+            {
+              "description": "Farm Fresh Apples 2kg",
+              "quantity": 1.0,
+              "unit_price": 260.0,
+              "total": 260.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                329,
+                75,
+                361,
+                924
+              ]
+            },
+            {
+              "description": "Almonds Pack 500g",
+              "quantity": 1.0,
+              "unit_price": 460.0,
+              "total": 460.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                380,
+                75,
+                411,
+                924
+              ]
+            },
+            {
+              "description": "Reusable Bag Credit",
+              "quantity": null,
+              "unit_price": null,
+              "total": -100.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                431,
+                75,
+                464,
+                926
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            228,
+            75,
+            464,
+            926
+          ]
+        },
+        "subtotal": {
+          "value": 1800.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            510,
+            781,
+            523,
+            925
+          ]
+        },
+        "tax_amount": {
+          "value": 90.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            535,
+            831,
+            548,
+            925
+          ]
+        },
+        "total_amount": {
+          "value": 1890.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            592,
+            722,
+            612,
+            925
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_11_velvet_roasters.png",
+      "layout": "wholesale_ledger",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 10.0734,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Velvet Bean Coffee Roasters",
+        "invoice_date": "2026-06-14",
+        "invoice_number": "VBR-2026-098",
+        "tax_id": "36AAACW3775F1Z9",
+        "subtotal": 10000.0,
+        "tax_amount": 1800.0,
+        "total_amount": 11800.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Velvet Bean Coffee Roasters",
+        "invoice_date": "2026-06-14",
+        "invoice_number": "VBR-2026-098",
+        "tax_id": "36AAACW3775F1Z9",
+        "subtotal": 10000.0,
+        "tax_amount": 1800.0,
+        "total_amount": 11800.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Velvet Bean Coffee Roasters",
+          "confidence": 0.99,
+          "bounding_box": [
+            43,
+            53,
+            62,
+            480
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-06-14",
+          "confidence": 0.99,
+          "bounding_box": [
+            98,
+            725,
+            110,
+            814
+          ]
+        },
+        "invoice_number": {
+          "value": "VBR-2026-098",
+          "confidence": 0.99,
+          "bounding_box": [
+            76,
+            732,
+            87,
+            854
+          ]
+        },
+        "tax_id": {
+          "value": "36AAACW3775F1Z9",
+          "confidence": 0.99,
+          "bounding_box": [
+            94,
+            117,
+            105,
+            286
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Single Origin Arabica 1kg",
+              "quantity": 6.0,
+              "unit_price": 950.0,
+              "total": 5700.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                230,
+                69,
+                246,
+                939
+              ]
+            },
+            {
+              "description": "Espresso Blend 1kg",
+              "quantity": 4.0,
+              "unit_price": 800.0,
+              "total": 3200.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                269,
+                69,
+                286,
+                939
+              ]
+            },
+            {
+              "description": "Commercial Paper Filters",
+              "quantity": 5.0,
+              "unit_price": 280.0,
+              "total": 1400.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                308,
+                69,
+                325,
+                939
+              ]
+            },
+            {
+              "description": "Bulk Roaster Discount",
+              "quantity": 1.0,
+              "unit_price": -300.0,
+              "total": -300.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                347,
+                69,
+                364,
+                939
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            186,
+            53,
+            375,
+            956
+          ]
+        },
+        "subtotal": {
+          "value": 10000.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            420,
+            842,
+            433,
+            939
+          ]
+        },
+        "tax_amount": {
+          "value": 1800.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            450,
+            852,
+            463,
+            939
+          ]
+        },
+        "total_amount": {
+          "value": 11800.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            502,
+            827,
+            517,
+            939
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_12_kaveri_textiles.png",
+      "layout": "classic_boxed",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "latency_seconds": 11.4305,
+      "validation_status": "APPROVED",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Kaveri Handloom Textiles",
+        "invoice_date": "2026-11-29",
+        "invoice_number": "KHT-7731",
+        "tax_id": "29AAACF4321H1Z7",
+        "subtotal": 3600.0,
+        "tax_amount": 180.0,
+        "total_amount": 3780.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Kaveri Handloom Textiles",
+        "invoice_date": "2026-11-29",
+        "invoice_number": "KHT-7731",
+        "tax_id": "29AAACF4321H1Z7",
+        "subtotal": 3600.0,
+        "tax_amount": 180.0,
+        "total_amount": 3780.0
+      },
+      "validation": {
+        "status": "APPROVED",
+        "errors": [],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Kaveri Handloom Textiles",
+          "confidence": 0.99,
+          "bounding_box": [
+            88,
+            59,
+            108,
+            397
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-11-29",
+          "confidence": 0.98,
+          "bounding_box": [
+            122,
+            672,
+            134,
+            785
+          ]
+        },
+        "invoice_number": {
+          "value": "KHT-7731",
+          "confidence": 0.99,
+          "bounding_box": [
+            93,
+            668,
+            105,
+            760
+          ]
+        },
+        "tax_id": {
+          "value": "29AAACF4321H1Z7",
+          "confidence": 0.99,
+          "bounding_box": [
+            162,
+            131,
+            175,
+            316
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Pure Cotton Kurta Fabric (m)",
+              "quantity": 5.0,
+              "unit_price": 245.5,
+              "total": 1227.5,
+              "confidence": 0.99,
+              "bounding_box": [
+                276,
+                55,
+                291,
+                948
+              ]
+            },
+            {
+              "description": "Handwoven Silk Stole",
+              "quantity": 2.0,
+              "unit_price": 850.25,
+              "total": 1700.5,
+              "confidence": 0.99,
+              "bounding_box": [
+                316,
+                55,
+                331,
+                948
+              ]
+            },
+            {
+              "description": "Linen Table Runner",
+              "quantity": 1.0,
+              "unit_price": 672.0,
+              "total": 672.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                356,
+                55,
+                371,
+                948
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            230,
+            39,
+            384,
+            962
+          ]
+        },
+        "subtotal": {
+          "value": 3600.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            432,
+            847,
+            445,
+            943
+          ]
+        },
+        "tax_amount": {
+          "value": 180.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            463,
+            866,
+            476,
+            943
+          ]
+        },
+        "total_amount": {
+          "value": 3780.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            514,
+            831,
+            528,
+            944
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_13_noisy_math_error.png",
+      "layout": "thermal_receipt",
+      "is_noisy": true,
+      "expected_valid": false,
+      "expected_issues": [
+        "math_mismatch",
+        "thermal_skew_speckle"
+      ],
+      "latency_seconds": 28.3634,
+      "validation_status": "NEEDS_REVIEW",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "EXPRESS AUTO SPARES",
+        "invoice_date": "2026-11-10",
+        "invoice_number": "EAS-3309",
+        "tax_id": "27AABCA9988K1Z3",
+        "subtotal": 1200.0,
+        "tax_amount": 216.0,
+        "total_amount": 1516.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Express Auto Spares",
+        "invoice_date": "2026-11-10",
+        "invoice_number": "EAS-3309",
+        "tax_id": "27AABCA9988K1Z3",
+        "subtotal": 1200.0,
+        "tax_amount": 216.0,
+        "total_amount": 1516.0
+      },
+      "validation": {
+        "status": "NEEDS_REVIEW",
+        "errors": [
+          "Subtotal (1200.00) + tax_amount (216.00) = 1416.00 does not match total_amount (1516.00) within 0.02."
+        ],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "EXPRESS AUTO SPARES",
+          "confidence": 0.99,
+          "bounding_box": [
+            47,
+            332,
+            76,
+            734
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-11-10",
+          "confidence": 0.99,
+          "bounding_box": [
+            178,
+            292,
+            194,
+            442
+          ]
+        },
+        "invoice_number": {
+          "value": "EAS-3309",
+          "confidence": 0.99,
+          "bounding_box": [
+            150,
+            292,
+            169,
+            414
+          ]
+        },
+        "tax_id": {
+          "value": "27AABCA9988K1Z3",
+          "confidence": 0.99,
+          "bounding_box": [
+            107,
+            471,
+            126,
+            694
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Synthetic Engine Oil 4L",
+              "quantity": 1.0,
+              "unit_price": 850.0,
+              "total": 850.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                251,
+                121,
+                297,
+                911
+              ]
+            },
+            {
+              "description": "Oil Filter Cartridge",
+              "quantity": 1.0,
+              "unit_price": 250.0,
+              "total": 250.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                299,
+                117,
+                345,
+                908
+              ]
+            },
+            {
+              "description": "Washer Fluid 1L",
+              "quantity": 1.0,
+              "unit_price": 100.0,
+              "total": 100.0,
+              "confidence": 0.99,
+              "bounding_box": [
+                348,
+                112,
+                396,
+                905
+              ]
+            }
+          ],
+          "confidence": 0.99,
+          "bounding_box": [
+            251,
+            112,
+            396,
+            911
+          ]
+        },
+        "subtotal": {
+          "value": 1200.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            440,
+            764,
+            458,
+            900
+          ]
+        },
+        "tax_amount": {
+          "value": 216.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            467,
+            789,
+            483,
+            898
+          ]
+        },
+        "total_amount": {
+          "value": 1516.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            521,
+            705,
+            542,
+            894
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_14_noisy_bad_gstin.png",
+      "layout": "classic_boxed",
+      "is_noisy": true,
+      "expected_valid": false,
+      "expected_issues": [
+        "invalid_tax_id",
+        "scanline_low_contrast"
+      ],
+      "latency_seconds": 18.2287,
+      "validation_status": "NEEDS_REVIEW",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Vanguard Electricals",
+        "invoice_date": "2026-10-08",
+        "invoice_number": "VE-2026-619",
+        "tax_id": "29ABCDE1234F1X5",
+        "subtotal": 5000.0,
+        "tax_amount": 900.0,
+        "total_amount": 5900.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Vanguard Electricals",
+        "invoice_date": "2026-10-08",
+        "invoice_number": "VE-2026-619",
+        "tax_id": "29ABCDE1234F1X5",
+        "subtotal": 5000.0,
+        "tax_amount": 900.0,
+        "total_amount": 5900.0
+      },
+      "validation": {
+        "status": "NEEDS_REVIEW",
+        "errors": [
+          "Invalid Indian GSTIN tax_id format: '29ABCDE1234F1X5'."
+        ],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Vanguard Electricals",
+          "confidence": 0.98,
+          "bounding_box": [
+            106,
+            61,
+            126,
+            323
+          ]
+        },
+        "invoice_date": {
+          "value": "2026-10-08",
+          "confidence": 0.95,
+          "bounding_box": [
+            125,
+            649,
+            140,
+            742
+          ]
+        },
+        "invoice_number": {
+          "value": "VE-2026-619",
+          "confidence": 0.99,
+          "bounding_box": [
+            99,
+            641,
+            112,
+            759
+          ]
+        },
+        "tax_id": {
+          "value": "29ABCDE1234F1X5",
+          "confidence": 0.98,
+          "bounding_box": [
+            180,
+            131,
+            192,
+            309
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "MCB Circuit Breaker 32A",
+              "quantity": 4.0,
+              "unit_price": 450.0,
+              "total": 1800.0,
+              "confidence": 0.98,
+              "bounding_box": [
+                273,
+                63,
+                312,
+                920
+              ]
+            },
+            {
+              "description": "Copper Armoured Cable 20m",
+              "quantity": 1.0,
+              "unit_price": 2200.0,
+              "total": 2200.0,
+              "confidence": 0.98,
+              "bounding_box": [
+                308,
+                65,
+                350,
+                920
+              ]
+            },
+            {
+              "description": "Modular Switch Plate",
+              "quantity": 5.0,
+              "unit_price": 200.0,
+              "total": 1000.0,
+              "confidence": 0.98,
+              "bounding_box": [
+                348,
+                67,
+                390,
+                922
+              ]
+            }
+          ],
+          "confidence": 0.98,
+          "bounding_box": [
+            230,
+            48,
+            396,
+            933
+          ]
+        },
+        "subtotal": {
+          "value": 5000.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            423,
+            827,
+            436,
+            920
+          ]
+        },
+        "tax_amount": {
+          "value": 900.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            453,
+            846,
+            466,
+            921
+          ]
+        },
+        "total_amount": {
+          "value": 5900.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            503,
+            816,
+            517,
+            924
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "filename": "eval_15_noisy_future_date.png",
+      "layout": "modern_corporate",
+      "is_noisy": true,
+      "expected_valid": false,
+      "expected_issues": [
+        "future_date",
+        "blur_smudge_skew"
+      ],
+      "latency_seconds": 25.9052,
+      "validation_status": "NEEDS_REVIEW",
+      "field_matches": {
+        "vendor_name": true,
+        "invoice_date": true,
+        "invoice_number": true,
+        "tax_id": true,
+        "subtotal": true,
+        "tax_amount": true,
+        "total_amount": true
+      },
+      "extracted_values": {
+        "vendor_name": "Solstice Events & Catering",
+        "invoice_date": "2028-04-15",
+        "invoice_number": "SEC-2028-012",
+        "tax_id": "27AABCU9603R1ZV",
+        "subtotal": 30000.0,
+        "tax_amount": 5400.0,
+        "total_amount": 35400.0
+      },
+      "ground_truth_values": {
+        "vendor_name": "Solstice Events & Catering",
+        "invoice_date": "2028-04-15",
+        "invoice_number": "SEC-2028-012",
+        "tax_id": "27AABCU9603R1ZV",
+        "subtotal": 30000.0,
+        "tax_amount": 5400.0,
+        "total_amount": 35400.0
+      },
+      "validation": {
+        "status": "NEEDS_REVIEW",
+        "errors": [
+          "Invoice date 2028-04-15 cannot be in the future (today is 2026-12-07)."
+        ],
+        "low_confidence_fields": []
+      },
+      "extraction": {
+        "vendor_name": {
+          "value": "Solstice Events & Catering",
+          "confidence": 0.98,
+          "bounding_box": [
+            30,
+            87,
+            64,
+            554
+          ]
+        },
+        "invoice_date": {
+          "value": "2028-04-15",
+          "confidence": 0.99,
+          "bounding_box": [
+            198,
+            818,
+            215,
+            924
+          ]
+        },
+        "invoice_number": {
+          "value": "SEC-2028-012",
+          "confidence": 0.99,
+          "bounding_box": [
+            168,
+            794,
+            184,
+            925
+          ]
+        },
+        "tax_id": {
+          "value": "27AABCU9603R1ZV",
+          "confidence": 0.95,
+          "bounding_box": [
+            203,
+            238,
+            222,
+            423
+          ]
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Conference AV Package",
+              "quantity": 1.0,
+              "unit_price": 15000.0,
+              "total": 15000.0,
+              "confidence": 0.98,
+              "bounding_box": [
+                308,
+                93,
+                345,
+                920
+              ]
+            },
+            {
+              "description": "Executive Lunch Buffet",
+              "quantity": 25.0,
+              "unit_price": 600.0,
+              "total": 15000.0,
+              "confidence": 0.98,
+              "bounding_box": [
+                348,
+                92,
+                383,
+                919
+              ]
+            }
+          ],
+          "confidence": 0.98,
+          "bounding_box": [
+            265,
+            78,
+            386,
+            940
+          ]
+        },
+        "subtotal": {
+          "value": 30000.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            436,
+            809,
+            452,
+            915
+          ]
+        },
+        "tax_amount": {
+          "value": 5400.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            468,
+            819,
+            484,
+            914
+          ]
+        },
+        "total_amount": {
+          "value": 35400.0,
+          "confidence": 0.99,
+          "bounding_box": [
+            516,
+            783,
+            532,
+            911
+          ]
+        }
+      },
+      "error": null
+    }
+  ]
+}

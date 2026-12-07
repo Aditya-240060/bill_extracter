@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bill Extracter · Dark Interactive Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #2d3142;   /* deep warm charcoal */
+      --color-paper-2:     #393e53;
+      --color-ink:         #f5f5f5;   /* warm off-white */
+      --color-muted:       #bfc0c0;
+      --color-soft:        #949eb2;
+      --color-rule:        rgba(245,245,245,0.12);
+      --color-rule-solid:  rgba(191,192,192,0.25);
+      --color-accent:      #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.08);
+      --color-link:        #739fdf;
+      --font-sans:         'Geist', system-ui, sans-serif;
+      --font-serif:        'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:         'Geist Mono', ui-monospace, monospace;
+      --motion-fast:       160ms;
+      --motion-step:       480ms;
+      --motion-hold:       720ms;
+      --motion-total:      4320ms;
+      --motion-ease:       cubic-bezier(.2,.8,.2,1);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1320px; width: 100%; }
+    [data-motion-root] { max-width: 100%; min-width: 0; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2.25rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      max-width: 68ch;
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+
+    /* Static source is complete. Only an initialized enhancement dims future steps. */
+    .motion-ready [data-motion-item] {
+      opacity: .12;
+      transform: translateY(8px);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity var(--motion-step) var(--motion-ease),
+                  transform var(--motion-step) var(--motion-ease);
+    }
+    .motion-ready [data-motion-item].is-visible,
+    .motion-ready[data-frame="end"] [data-motion-item],
+    .motion-ready[data-frame="static"] [data-motion-item] {
+      opacity: 1;
+      transform: none;
+    }
+
+    [data-motion-controls] {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-rule);
+    }
+    .motion-ready [data-motion-controls] { display: flex; }
+    [data-motion-controls][hidden] { display: none !important; }
+    [data-motion-controls] button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--color-muted);
+      border-radius: 4px;
+      color: var(--color-ink);
+      background: var(--color-paper-2);
+      font: 600 12px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    [data-motion-controls] button:hover { border-color: var(--color-accent); }
+    [data-motion-controls] button[aria-pressed="true"] {
+      border-color: var(--color-accent);
+      background: rgba(240,138,89,0.14);
+    }
+    [data-motion-controls] button:focus-visible,
+    [data-motion-root]:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    [data-motion-controls] button:disabled { cursor: not-allowed; opacity: .45; }
+    .keyboard-help {
+      margin-left: 8px;
+      color: var(--color-muted);
+      font: 500 11px/1.4 var(--font-mono);
+    }
+    [data-motion-status-visible] {
+      margin-left: auto;
+      color: var(--color-muted);
+      font: 500 12px/1.4 var(--font-mono);
+    }
+    [data-motion-status] {
+      margin-top: 10px;
+      min-height: 1.4em;
+      color: var(--color-muted);
+      font: 500 12px/1.45 var(--font-mono);
+    }
+    noscript p {
+      margin: 12px 0 0;
+      color: var(--color-muted);
+      font: 500 12px/1.4 var(--font-mono);
+    }
+
+    html[data-motion="static"] [data-motion-controls],
+    html[data-motion="static"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="static"] [data-motion-item] {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion="step"] [data-motion-controls],
+    html[data-motion="step"] [data-motion-decorative] { display: none !important; }
+    html[data-motion="step"] [data-motion-item] {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+      [data-motion-item] { opacity: 1 !important; transform: none !important; }
+      [data-motion-decorative] { display: none !important; }
+      [data-motion-controls] { display: none !important; }
+    }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+      [data-motion-controls], [data-motion-decorative] { display: none !important; }
+      [data-motion-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame" data-motion-root data-motion-mode="step" data-step-count="6" data-step-current="6" data-frame="static" data-static-frame="complete" tabindex="-1">
+    <p class="eyebrow">Architecture · Interactive Walkthrough</p>
+    <h1>Invoice Extraction &amp; Review Pipeline</h1>
+    <p class="subtitle">Step through the six stages of the bill extraction system: document upload, FastAPI routing, multimodal Gemini extraction, rule validation, SQLite review persistence, and offline evaluation.</p>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-dark-title architecture-dark-desc">
+        <title id="architecture-dark-title">Invoice Extraction &amp; Review Architecture</title>
+        <desc id="architecture-dark-desc">Interactive dark-theme system architecture walking through document upload, FastAPI routing, Gemini extraction, validation rules, SQLite persistence with human review, and offline benchmark evaluation.</desc>
+        <defs>
+          <marker id="architecture-dark-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bfc0c0"/>
+          </marker>
+          <marker id="architecture-dark-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#f08a59"/>
+          </marker>
+          <marker id="architecture-dark-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#739fdf"/>
+          </marker>
+        </defs>
+
+        <!-- Background: dark charcoal paper -->
+        <rect width="100%" height="100%" fill="#2d3142"/>
+
+        <!-- =================================================================
+             STATIC ZONES (architectural boundary framing across all steps)
+             ================================================================= -->
+        <!-- Zone 1: Runtime Ingest & Review Pipeline -->
+        <rect x="240" y="192" width="756" height="352" rx="8"
+              fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+        <rect x="560" y="196" width="116" height="12" rx="2" fill="#2d3142"/>
+        <text x="618" y="205" fill="#949eb2" font-size="7" font-weight="500"
+              font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">RUNTIME PIPELINE</text>
+
+        <!-- Zone 2: Offline Evaluation Harness -->
+        <rect x="1044" y="192" width="196" height="352" rx="8"
+              fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+        <rect x="1084" y="196" width="116" height="12" rx="2" fill="#2d3142"/>
+        <text x="1142" y="205" fill="#949eb2" font-size="7" font-weight="500"
+              font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">OFFLINE EVALUATION</text>
+
+        <!-- =================================================================
+             STEP 1: Document Input & Streamlit Upload
+             ================================================================= -->
+        <g data-motion-item data-step="1" aria-label="Document Input &amp; Streamlit Upload — PDF/image files enter Document Input and upload via the Streamlit Review UI">
+          <!-- C1: Document Input -> Streamlit Review UI -->
+          <line x1="184" y1="376" x2="260" y2="376"
+                stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#architecture-dark-arrow)"/>
+          <rect x="196" y="356" width="52" height="12" rx="2" fill="#2d3142"/>
+          <text x="222" y="365" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">UPLOAD</text>
+
+          <!-- Node 1: Document Input (input) -->
+          <rect x="40" y="336" width="144" height="80" rx="6" fill="#2d3142"/>
+          <rect x="40" y="336" width="144" height="80" rx="6" fill="rgba(191,192,192,0.10)" stroke="#949eb2" stroke-width="1"/>
+          <rect x="48" y="344" width="24" height="12" rx="2" fill="transparent" stroke="rgba(148,158,178,0.45)" stroke-width="0.8"/>
+          <text x="60" y="353" fill="#bfc0c0" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">IN</text>
+          <text x="112" y="376" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Document Input</text>
+          <text x="112" y="391" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PDF · JPG · PNG · CLI</text>
+          <text x="112" y="405" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">data/uploads/</text>
+
+          <!-- Node 2: Streamlit Review UI (backend) -->
+          <rect x="260" y="336" width="180" height="80" rx="6" fill="#2d3142"/>
+          <rect x="260" y="336" width="180" height="80" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+          <rect x="268" y="344" width="24" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.40)" stroke-width="0.8"/>
+          <text x="280" y="353" fill="#f5f5f5" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">UI</text>
+          <text x="350" y="376" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Streamlit Review UI</text>
+          <text x="350" y="391" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ui/review_app.py</text>
+          <text x="350" y="405" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Upload · BBox · CSV</text>
+        </g>
+
+        <!-- =================================================================
+             STEP 2: FastAPI Backend routing
+             ================================================================= -->
+        <g data-motion-item data-step="2" aria-label="FastAPI Backend routing — Streamlit submits POST/PUT requests to FastAPI /invoices/* REST endpoints">
+          <!-- C2: Streamlit Review UI -> FastAPI Backend (HTTP POST/PUT) -->
+          <path d="M 440,360 H 464 Q 472,360 472,352 V 268 Q 472,260 480,260 H 528"
+                fill="none" stroke="#739fdf" stroke-width="1.2" marker-end="url(#architecture-dark-arrow-link)"/>
+          <rect x="396" y="296" width="68" height="12" rx="2" fill="#2d3142"/>
+          <text x="430" y="305" fill="#739fdf" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">POST · PUT</text>
+
+          <!-- Node 3: FastAPI Backend (backend) -->
+          <rect x="528" y="232" width="180" height="80" rx="6" fill="#2d3142"/>
+          <rect x="528" y="232" width="180" height="80" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+          <rect x="536" y="240" width="28" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.40)" stroke-width="0.8"/>
+          <text x="550" y="249" fill="#f5f5f5" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+          <text x="618" y="272" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">FastAPI Backend</text>
+          <text x="618" y="287" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">app/main.py</text>
+          <text x="618" y="301" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/invoices/* REST</text>
+        </g>
+
+        <!-- =================================================================
+             STEP 3: Gemini Extractor & Vision API call
+             ================================================================= -->
+        <g data-motion-item data-step="3" aria-label="Gemini Extractor &amp; Vision API call — FastAPI invokes PyMuPDF/PIL extraction and calls Gemini 3.5 Flash-Lite with 2s/4s backoff and Flash fallback">
+          <!-- C4: FastAPI Backend -> Gemini Extractor -->
+          <line x1="708" y1="272" x2="796" y2="272"
+                stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#architecture-dark-arrow)"/>
+          <rect x="724" y="252" width="56" height="12" rx="2" fill="#2d3142"/>
+          <text x="752" y="261" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">EXTRACT</text>
+
+          <!-- C5: Gemini Extractor -> Gemini Vision API (HTTPS) -->
+          <line x1="886" y1="232" x2="886" y2="140"
+                stroke="#739fdf" stroke-width="1.2" marker-end="url(#architecture-dark-arrow-link)"/>
+          <rect x="896" y="156" width="88" height="12" rx="2" fill="#2d3142"/>
+          <text x="940" y="165" fill="#739fdf" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">HTTPS · SCHEMA</text>
+
+          <!-- Editorial callout for Gemini retry/fallback -->
+          <text x="716" y="88" fill="#f5f5f5" font-size="14" font-style="italic"
+                font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">temp 0.0 · 2s/4s backoff on 429/503</text>
+          <path d="M 724 84 Q 760 84 792 96" fill="none"
+                stroke="rgba(245,245,245,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+          <circle cx="792" cy="96" r="2" fill="#f5f5f5"/>
+
+          <!-- Node 4: Gemini Vision API (external) -->
+          <rect x="796" y="60" width="180" height="80" rx="6" fill="#2d3142"/>
+          <rect x="796" y="60" width="180" height="80" rx="6" fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.30)" stroke-width="1"/>
+          <rect x="804" y="68" width="28" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
+          <text x="818" y="77" fill="#bfc0c0" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+          <text x="886" y="100" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Gemini Vision API</text>
+          <text x="886" y="115" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">gemini-3.5-flash-lite</text>
+          <text x="886" y="129" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fallback: flash</text>
+
+          <!-- Node 5: Gemini Extractor (backend service) -->
+          <rect x="796" y="232" width="180" height="80" rx="6" fill="#2d3142"/>
+          <rect x="796" y="232" width="180" height="80" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+          <rect x="804" y="240" width="32" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.40)" stroke-width="0.8"/>
+          <text x="820" y="249" fill="#f5f5f5" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+          <text x="886" y="272" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Gemini Extractor</text>
+          <text x="886" y="287" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">app/extractor.py</text>
+          <text x="886" y="301" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PyMuPDF · PIL · Schema</text>
+        </g>
+
+        <!-- =================================================================
+             STEP 4: Rule Validator gate
+             ================================================================= -->
+        <g data-motion-item data-step="4" aria-label="Rule Validator gate — structured JSON and normalized bounding boxes pass through math, date, GSTIN, and >=0.85 confidence checks">
+          <!-- C6: Gemini Extractor -> Rule Validator (focal primary flow) -->
+          <line x1="886" y1="312" x2="886" y2="440"
+                stroke="#f08a59" stroke-width="1.4" marker-end="url(#architecture-dark-arrow-accent)"/>
+          <rect x="896" y="368" width="72" height="12" rx="2" fill="#2d3142"/>
+          <text x="932" y="377" fill="#f08a59" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">JSON + BBOX</text>
+
+          <!-- Node 6: Rule Validator (focal gate) -->
+          <rect x="796" y="440" width="180" height="80" rx="6" fill="#2d3142"/>
+          <rect x="796" y="440" width="180" height="80" rx="6" fill="rgba(240,138,89,0.08)" stroke="#f08a59" stroke-width="1"/>
+          <rect x="804" y="448" width="32" height="12" rx="2" fill="transparent" stroke="rgba(240,138,89,0.50)" stroke-width="0.8"/>
+          <text x="820" y="457" fill="#f08a59" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATE</text>
+          <text x="886" y="480" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Rule Validator</text>
+          <text x="886" y="495" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">app/validator.py</text>
+          <text x="886" y="509" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Math · GSTIN · Conf</text>
+        </g>
+
+        <!-- =================================================================
+             STEP 5: SQLite persistence & human review loop
+             ================================================================= -->
+        <g data-motion-item data-step="5" aria-label="SQLite persistence &amp; human review loop — validated or flagged records persist in trigger-guarded SQLite while Streamlit queries pending/approved queues, PNG overlays, and PUT /review edits">
+          <!-- C3: FastAPI Backend -> Streamlit Review UI (dashed return: queue, PNG, CSV) -->
+          <path d="M 528,288 H 508 Q 500,288 500,296 V 384 Q 500,392 492,392 H 440"
+                fill="none" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#architecture-dark-arrow)"/>
+          <rect x="508" y="332" width="72" height="12" rx="2" fill="#2d3142"/>
+          <text x="544" y="341" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">QUEUE · PNG</text>
+
+          <!-- C7: Rule Validator -> SQLite Database -->
+          <line x1="796" y1="480" x2="708" y2="480"
+                stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#architecture-dark-arrow)"/>
+          <rect x="724" y="460" width="56" height="12" rx="2" fill="#2d3142"/>
+          <text x="752" y="469" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">PERSIST</text>
+
+          <!-- C8: FastAPI Backend -> SQLite Database (re-validate & write review) -->
+          <line x1="588" y1="312" x2="588" y2="440"
+                stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#architecture-dark-arrow)"/>
+          <rect x="512" y="368" width="68" height="12" rx="2" fill="#2d3142"/>
+          <text x="546" y="377" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">PUT REVIEW</text>
+
+          <!-- C9: SQLite Database -> FastAPI Backend (dashed read queue / approved) -->
+          <line x1="648" y1="440" x2="648" y2="312"
+                stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#architecture-dark-arrow)"/>
+          <rect x="656" y="368" width="44" height="12" rx="2" fill="#2d3142"/>
+          <text x="678" y="377" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">QUERY</text>
+
+          <!-- Node 7: SQLite Database (store) -->
+          <rect x="528" y="440" width="180" height="80" rx="6" fill="#2d3142"/>
+          <rect x="528" y="440" width="180" height="80" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1"/>
+          <rect x="536" y="448" width="24" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.50)" stroke-width="0.8"/>
+          <text x="548" y="457" fill="#bfc0c0" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
+          <text x="618" y="480" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQLite Database</text>
+          <text x="618" y="495" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">app/database.py</text>
+          <text x="618" y="509" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">invoices + approved</text>
+        </g>
+
+        <!-- =================================================================
+             STEP 6: Offline Evaluation runner & dataset
+             ================================================================= -->
+        <g data-motion-item data-step="6" aria-label="Offline Evaluation runner &amp; dataset — evaluate.py benchmarks 15 synthetic bills and ground_truth.json through extraction and validation to write eval_results.json">
+          <!-- C10: Eval Dataset -> Eval Runner -->
+          <line x1="1144" y1="312" x2="1144" y2="440"
+                stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#architecture-dark-arrow)"/>
+          <rect x="1152" y="368" width="84" height="12" rx="2" fill="#2d3142"/>
+          <text x="1194" y="377" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">15 BILLS + GT</text>
+
+          <!-- C11: Eval Runner -> Rule Validator -->
+          <line x1="1064" y1="496" x2="976" y2="496"
+                stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#architecture-dark-arrow)"/>
+          <rect x="992" y="476" width="56" height="12" rx="2" fill="#2d3142"/>
+          <text x="1020" y="485" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">VALIDATE</text>
+
+          <!-- C12: Eval Runner -> Gemini Extractor (batch extraction path) -->
+          <path d="M 1064,464 H 1028 Q 1020,464 1020,456 V 280 Q 1020,272 1012,272 H 976"
+                fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#architecture-dark-arrow)"/>
+          <rect x="1028" y="368" width="64" height="12" rx="2" fill="#2d3142"/>
+          <text x="1060" y="377" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+                text-anchor="middle" letter-spacing="0.06em">BATCH RUN</text>
+
+          <!-- Node 8: Eval Dataset (input) -->
+          <rect x="1064" y="232" width="160" height="80" rx="6" fill="#2d3142"/>
+          <rect x="1064" y="232" width="160" height="80" rx="6" fill="rgba(191,192,192,0.10)" stroke="#949eb2" stroke-width="1"/>
+          <rect x="1072" y="240" width="32" height="12" rx="2" fill="transparent" stroke="rgba(148,158,178,0.45)" stroke-width="0.8"/>
+          <text x="1088" y="249" fill="#bfc0c0" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+          <text x="1144" y="272" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Eval Dataset</text>
+          <text x="1144" y="287" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">data/eval_bills/</text>
+          <text x="1144" y="301" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">15 PNGs · truth JSON</text>
+
+          <!-- Node 9: Eval Runner (backend) -->
+          <rect x="1064" y="440" width="160" height="80" rx="6" fill="#2d3142"/>
+          <rect x="1064" y="440" width="160" height="80" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+          <rect x="1072" y="448" width="32" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.40)" stroke-width="0.8"/>
+          <text x="1088" y="457" fill="#f5f5f5" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EVAL</text>
+          <text x="1144" y="480" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Eval Runner</text>
+          <text x="1144" y="495" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">evaluate.py</text>
+          <text x="1144" y="509" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">eval_results.json</text>
+        </g>
+
+        <!-- =================================================================
+             LEGEND STRIP (horizontal at bottom, outside all nodes & zones)
+             ================================================================= -->
+        <line x1="40" y1="628" x2="1240" y2="628" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+        <text x="40" y="648" fill="#bfc0c0" font-size="8" font-weight="500"
+              font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <rect x="40" y="668" width="14" height="10" rx="2" fill="rgba(240,138,89,0.08)" stroke="#f08a59" stroke-width="1"/>
+        <text x="60" y="676" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal validator</text>
+
+        <rect x="160" y="668" width="14" height="10" rx="2" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="180" y="676" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Service / runner</text>
+
+        <rect x="292" y="668" width="14" height="10" rx="2" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1"/>
+        <text x="312" y="676" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">SQLite store</text>
+
+        <rect x="404" y="668" width="14" height="10" rx="2" fill="rgba(191,192,192,0.10)" stroke="#949eb2" stroke-width="1"/>
+        <text x="424" y="676" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Input / dataset</text>
+
+        <rect x="532" y="668" width="14" height="10" rx="2" fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.30)" stroke-width="1"/>
+        <text x="552" y="676" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">External API</text>
+
+        <line x1="652" y1="673" x2="680" y2="673" stroke="#f08a59" stroke-width="1.4" marker-end="url(#architecture-dark-arrow-accent)"/>
+        <text x="688" y="676" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Primary flow</text>
+
+        <line x1="784" y1="673" x2="812" y2="673" stroke="#739fdf" stroke-width="1.2" marker-end="url(#architecture-dark-arrow-link)"/>
+        <text x="820" y="676" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">HTTP / API</text>
+
+        <line x1="908" y1="673" x2="936" y2="673" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#architecture-dark-arrow)"/>
+        <text x="944" y="676" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Internal call</text>
+
+        <line x1="1040" y1="673" x2="1068" y2="673" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#architecture-dark-arrow)"/>
+        <text x="1076" y="676" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Read / return</text>
+      </svg>
+    </div>
+
+    <div data-motion-controls role="group" aria-label="Diagram playback controls">
+      <button type="button" data-motion-action="prev">Previous</button>
+      <button type="button" data-motion-action="play" aria-pressed="false">Play</button>
+      <button type="button" data-motion-action="pause" aria-pressed="true">Pause</button>
+      <button type="button" data-motion-action="next">Next</button>
+      <button type="button" data-motion-action="replay">Replay</button>
+      <span class="keyboard-help">←/→ step · Space play/pause · R replay · Home/End jump</span>
+      <span data-motion-status-visible aria-hidden="true">Step <span data-motion-step-label>6</span> of 6</span>
+    </div>
+    <p data-motion-status role="status" aria-live="polite" aria-atomic="true">Static frame · all 6 stages visible</p>
+    <noscript><p>Animation controls require JavaScript. The complete final diagram is shown above.</p></noscript>
+  </main>
+
+  <script data-diagram-controls>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const staticOverride = params.get('motion') === 'static' || document.documentElement.dataset.motion === 'static';
+      const requestedStep = params.get('step');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      document.fonts.ready.then(() => { document.documentElement.dataset.fontsReady = 'true'; });
+
+      document.querySelectorAll('[data-motion-root]').forEach((root) => {
+        const count = Number(root.dataset.stepCount);
+        const hold = parseFloat(getComputedStyle(root).getPropertyValue('--motion-hold')) || 720;
+        const parsedStep = requestedStep !== null && /^\d+$/.test(requestedStep) ? Number(requestedStep) : null;
+        const exactStep = params.get('motion') === 'step' && Number.isSafeInteger(parsedStep) && parsedStep >= 0 && parsedStep <= count ? parsedStep : null;
+        const items = [...root.querySelectorAll('[data-motion-item]')];
+        const labels = Array.from({ length: count + 1 }, (_, index) => index === 0
+          ? 'Ready'
+          : items.filter((item) => !item.hasAttribute('data-motion-decorative') && Number(item.dataset.step) === index)
+              .map((item) => item.getAttribute('aria-label')).join('; '));
+        const controls = root.querySelector('[data-motion-controls]');
+        const status = root.querySelector('[data-motion-status]');
+        const visibleStep = root.querySelector('[data-motion-step-label]');
+        let step = count;
+        let timer = 0;
+        let playing = false;
+        let stepBeforeReduce = 0;
+        let resumeAfterReduce = root.dataset.motionMode === 'reveal';
+
+        const buttons = (action) => controls.querySelector(`[data-motion-action="${action}"]`);
+        const clearClock = () => { window.clearTimeout(timer); timer = 0; };
+        const announce = () => { status.textContent = `Step ${step} of ${count}: ${labels[step] || 'Complete'}`; };
+        const setControlsAvailable = (available) => {
+          controls.hidden = !available;
+          controls.setAttribute('aria-hidden', String(!available));
+          controls.dataset.playbackDisabled = String(!available);
+          controls.querySelectorAll('button').forEach((control) => { control.disabled = !available; });
+        };
+
+        function render(next, userInitiated = false) {
+          step = Math.max(0, Math.min(count, next));
+          root.dataset.stepCurrent = String(step);
+          root.dataset.frame = step === count ? 'end' : step === 0 ? 'start' : 'step';
+          items.forEach((item) => {
+            const itemStep = Number(item.dataset.step);
+            item.classList.toggle('is-visible', itemStep <= step);
+            item.classList.toggle('is-current', itemStep === step);
+          });
+          if (visibleStep) visibleStep.textContent = String(step);
+          const unavailable = controls.dataset.playbackDisabled === 'true';
+          buttons('prev').disabled = unavailable || step === 0;
+          buttons('next').disabled = unavailable || step === count;
+          if (userInitiated) announce();
+        }
+
+        function pause(userInitiated = false) {
+          clearClock();
+          playing = false;
+          root.classList.remove('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'false');
+          buttons('pause').setAttribute('aria-pressed', 'true');
+          if (userInitiated) status.textContent = `Paused at step ${step} of ${count}`;
+        }
+
+        function finish() {
+          pause(false);
+          root.dataset.frame = 'end';
+          status.textContent = `Complete · step ${count} of ${count}`;
+        }
+
+        function tick() {
+          if (!playing) return;
+          if (step >= count) { finish(); return; }
+          render(step + 1, false);
+          if (step >= count) { finish(); return; }
+          timer = window.setTimeout(tick, hold);
+        }
+
+        function play(fromStart = false, userInitiated = false) {
+          clearClock();
+          if (fromStart || step >= count) render(0, userInitiated);
+          playing = true;
+          root.classList.add('is-playing');
+          buttons('play').setAttribute('aria-pressed', 'true');
+          buttons('pause').setAttribute('aria-pressed', 'false');
+          timer = window.setTimeout(tick, hold);
+        }
+
+        controls.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-motion-action]');
+          if (!button) return;
+          const action = button.dataset.motionAction;
+          if (action === 'play') play(false, true);
+          if (action === 'pause') pause(true);
+          if (action === 'replay') play(true, true);
+          if (action === 'prev') { pause(false); render(step - 1, true); }
+          if (action === 'next') { pause(false); render(step + 1, true); }
+        });
+
+        root.addEventListener('keydown', (event) => {
+          if (event.target.matches('input, textarea, select, a[href]')) return;
+          const keys = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: count };
+          if (event.code === 'Space' && !event.target.closest('button')) {
+            event.preventDefault();
+            playing ? pause(true) : play(false, true);
+            return;
+          }
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            play(true, true);
+            return;
+          }
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          pause(false);
+          render(keys[event.key], true);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && playing) pause(false);
+        });
+        reduce.addEventListener('change', (event) => {
+          if (event.matches && root.dataset.motionState !== 'reduced') {
+            stepBeforeReduce = step;
+            resumeAfterReduce = playing;
+          }
+          pause(false);
+          if (event.matches) {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'reduced';
+            status.textContent = 'Reduced motion · complete static frame · playback controls unavailable';
+          } else if (staticOverride || root.dataset.motionMode === 'none') {
+            setControlsAvailable(false);
+            render(count, false);
+            root.dataset.frame = 'static';
+            root.dataset.motionState = 'static';
+            status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+          } else {
+            delete root.dataset.motionState;
+            if (exactStep !== null) {
+              setControlsAvailable(false);
+              render(exactStep, false);
+              root.dataset.frame = 'step';
+              root.dataset.motionState = 'test';
+              status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+            } else {
+              setControlsAvailable(true);
+              render(stepBeforeReduce, false);
+              status.textContent = `Ready · step ${step} of ${count}`;
+              if (resumeAfterReduce && root.dataset.motionMode === 'reveal') {
+                play(false, false);
+              }
+            }
+            resumeAfterReduce = false;
+          }
+        });
+
+        if (staticOverride) {
+          document.documentElement.dataset.motion = 'static';
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = 'static';
+          status.textContent = 'Static frame · complete diagram · playback controls unavailable';
+        } else if (reduce.matches || root.dataset.motionMode === 'none') {
+          pause(false);
+          setControlsAvailable(false);
+          render(count, false);
+          root.dataset.frame = 'static';
+          root.dataset.motionState = reduce.matches ? 'reduced' : 'static';
+          status.textContent = reduce.matches
+            ? 'Reduced motion · complete static frame · playback controls unavailable'
+            : 'Static frame · complete diagram · playback controls unavailable';
+        } else if (exactStep !== null) {
+          document.documentElement.dataset.motion = 'step';
+          pause(false);
+          setControlsAvailable(false);
+          render(exactStep, false);
+          root.dataset.frame = 'step';
+          root.dataset.motionState = 'test';
+          status.textContent = `Test frame · step ${step} of ${count} · playback controls unavailable`;
+        } else if (root.dataset.motionMode === 'reveal') {
+          setControlsAvailable(true);
+          render(0, false);
+          play(false, false);
+        } else {
+          pause(false);
+          setControlsAvailable(true);
+          render(0, false);
+          status.textContent = `Ready · step 0 of ${count}`;
+        }
+        root.classList.add('motion-ready');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-07T15:43:02.023995+00:00",
+  "bill_count": 15,
+  "bills": [
+    {
+      "filename": "eval_01_apex_cloud.png",
+      "layout": "modern_corporate",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Apex Cloud Solutions Pvt Ltd",
+        "invoice_date": "2026-10-15",
+        "invoice_number": "INV-2026-0101",
+        "tax_id": "29AABCA1234D1Z5",
+        "line_items": [
+          {
+            "description": "Cloud Compute Cluster (Monthly)",
+            "quantity": 2.0,
+            "unit_price": 12500.0,
+            "total": 25000.0
+          },
+          {
+            "description": "Managed PostgreSQL Storage",
+            "quantity": 1.0,
+            "unit_price": 4000.0,
+            "total": 4000.0
+          },
+          {
+            "description": "Dedicated Static IP Block",
+            "quantity": 4.0,
+            "unit_price": 250.0,
+            "total": 1000.0
+          }
+        ],
+        "subtotal": 30000.0,
+        "tax_amount": 5400.0,
+        "total_amount": 35400.0
+      }
+    },
+    {
+      "filename": "eval_02_bharat_hardware.png",
+      "layout": "classic_boxed",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Bharat Industrial Hardware",
+        "invoice_date": "2026-09-12",
+        "invoice_number": "BIH-8842",
+        "tax_id": "27AADCS8765M1ZV",
+        "line_items": [
+          {
+            "description": "Stainless Steel Fasteners Box",
+            "quantity": 10.0,
+            "unit_price": 350.0,
+            "total": 3500.0
+          },
+          {
+            "description": "Industrial Torque Wrench",
+            "quantity": 2.0,
+            "unit_price": 1800.0,
+            "total": 3600.0
+          },
+          {
+            "description": "Safety Gloves (Pack of 12)",
+            "quantity": 3.0,
+            "unit_price": 400.0,
+            "total": 1200.0
+          },
+          {
+            "description": "Trade Volume Discount (-500)",
+            "quantity": 1.0,
+            "unit_price": -500.0,
+            "total": -500.0
+          }
+        ],
+        "subtotal": 7800.0,
+        "tax_amount": 1404.0,
+        "total_amount": 9204.0
+      }
+    },
+    {
+      "filename": "eval_03_pixel_studio.png",
+      "layout": "minimalist_studio",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "PixelCraft Design Studio",
+        "invoice_date": "2026-10-24",
+        "invoice_number": "PCS-2026-44",
+        "tax_id": "07AAACH7409R1Z2",
+        "line_items": [
+          {
+            "description": "UI/UX Wireframe Sprint",
+            "quantity": 1.0,
+            "unit_price": 18000.0,
+            "total": 18000.0
+          },
+          {
+            "description": "Design System Tokens & Icons",
+            "quantity": 1.0,
+            "unit_price": 7000.0,
+            "total": 7000.0
+          }
+        ],
+        "subtotal": 25000.0,
+        "tax_amount": 4500.0,
+        "total_amount": 29500.0
+      }
+    },
+    {
+      "filename": "eval_04_spice_garden_pos.png",
+      "layout": "thermal_receipt",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Spice Garden Kitchen",
+        "invoice_date": "2026-11-03",
+        "invoice_number": "POS-99104",
+        "tax_id": "33AAACB2894G1Z8",
+        "line_items": [
+          {
+            "description": "Masala Dosa Platter",
+            "quantity": 3.0,
+            "unit_price": 180.0,
+            "total": 540.0
+          },
+          {
+            "description": "Paneer Tikka Masala",
+            "quantity": 2.0,
+            "unit_price": 320.0,
+            "total": 640.0
+          },
+          {
+            "description": "Filter Coffee",
+            "quantity": 4.0,
+            "unit_price": 60.0,
+            "total": 240.0
+          },
+          {
+            "description": "Loyalty Coupon Discount",
+            "quantity": null,
+            "unit_price": null,
+            "total": -120.0
+          }
+        ],
+        "subtotal": 1300.0,
+        "tax_amount": 65.0,
+        "total_amount": 1365.0
+      }
+    },
+    {
+      "filename": "eval_05_deccan_logistics.png",
+      "layout": "wholesale_ledger",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Deccan Freight & Logistics",
+        "invoice_date": "2026-11-05",
+        "invoice_number": "DFL/26/771",
+        "tax_id": "24AABCU9603R1ZM",
+        "line_items": [
+          {
+            "description": "Interstate Pallet Freight",
+            "quantity": 4.0,
+            "unit_price": 2200.0,
+            "total": 8800.0
+          },
+          {
+            "description": "Cold Chain Packaging",
+            "quantity": 6.0,
+            "unit_price": 450.0,
+            "total": 2700.0
+          },
+          {
+            "description": "Warehouse Handling Fee",
+            "quantity": 1.0,
+            "unit_price": 1500.0,
+            "total": 1500.0
+          },
+          {
+            "description": "GPS Transit Insurance",
+            "quantity": 1.0,
+            "unit_price": 600.0,
+            "total": 600.0
+          },
+          {
+            "description": "Fuel Surcharge",
+            "quantity": 1.0,
+            "unit_price": 400.0,
+            "total": 400.0
+          }
+        ],
+        "subtotal": 14000.0,
+        "tax_amount": 1680.0,
+        "total_amount": 15680.0
+      }
+    },
+    {
+      "filename": "eval_06_nordic_saas.png",
+      "layout": "minimalist_studio",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Nordic Analytics GmbH",
+        "invoice_date": "2026-08-19",
+        "invoice_number": "EU-2026-309",
+        "tax_id": "DE123456789",
+        "line_items": [
+          {
+            "description": "Team Analytics Seats",
+            "quantity": 5.0,
+            "unit_price": 49.0,
+            "total": 245.0
+          },
+          {
+            "description": "Data Warehouse Connector",
+            "quantity": 1.0,
+            "unit_price": 100.0,
+            "total": 100.0
+          },
+          {
+            "description": "Startup Partner Discount",
+            "quantity": 1.0,
+            "unit_price": -45.0,
+            "total": -45.0
+          }
+        ],
+        "subtotal": 300.0,
+        "tax_amount": 57.0,
+        "total_amount": 357.0
+      }
+    },
+    {
+      "filename": "eval_07_sunrise_pharma.png",
+      "layout": "classic_boxed",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Sunrise Medical Distributors",
+        "invoice_date": "2026-07-28",
+        "invoice_number": "SMD-5519",
+        "tax_id": "19AAACP3682N1Z4",
+        "line_items": [
+          {
+            "description": "Surgical Masks (Box of 100)",
+            "quantity": 8.0,
+            "unit_price": 250.0,
+            "total": 2000.0
+          },
+          {
+            "description": "Hand Sanitizer 5L Can",
+            "quantity": 4.0,
+            "unit_price": 650.0,
+            "total": 2600.0
+          },
+          {
+            "description": "Digital Infrared Thermometer",
+            "quantity": 2.0,
+            "unit_price": 1200.0,
+            "total": 2400.0
+          },
+          {
+            "description": "Sterile Gauze Rolls",
+            "quantity": 10.0,
+            "unit_price": 80.0,
+            "total": 800.0
+          },
+          {
+            "description": "First Aid Kit Refill",
+            "quantity": 2.0,
+            "unit_price": 600.0,
+            "total": 1200.0
+          }
+        ],
+        "subtotal": 9000.0,
+        "tax_amount": 1080.0,
+        "total_amount": 10080.0
+      }
+    },
+    {
+      "filename": "eval_08_metro_office_mart.png",
+      "layout": "modern_corporate",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Metro Office Mart",
+        "invoice_date": "2026-09-30",
+        "invoice_number": "MOM-2026-812",
+        "tax_id": "06AABCT3518Q1Z1",
+        "line_items": [
+          {
+            "description": "A4 Copier Paper Ream (Box)",
+            "quantity": 5.0,
+            "unit_price": 1100.0,
+            "total": 5500.0
+          },
+          {
+            "description": "Laser Printer Toner Cartridge",
+            "quantity": 2.0,
+            "unit_price": 2400.0,
+            "total": 4800.0
+          },
+          {
+            "description": "Ergonomic Desk Lamp",
+            "quantity": 1.0,
+            "unit_price": 1950.0,
+            "total": 1950.0
+          },
+          {
+            "description": "Corporate Rebate",
+            "quantity": null,
+            "unit_price": null,
+            "total": -250.0
+          }
+        ],
+        "subtotal": 12000.0,
+        "tax_amount": 2160.0,
+        "total_amount": 14160.0
+      }
+    },
+    {
+      "filename": "eval_09_cascade_consulting.png",
+      "layout": "modern_corporate",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Cascade Advisory LLC",
+        "invoice_date": "2026-11-18",
+        "invoice_number": "CAC-1104",
+        "tax_id": "12-3456789",
+        "line_items": [
+          {
+            "description": "Security Architecture Audit",
+            "quantity": 12.0,
+            "unit_price": 150.0,
+            "total": 1800.0
+          },
+          {
+            "description": "SOC2 Readiness Workshop",
+            "quantity": 4.0,
+            "unit_price": 150.0,
+            "total": 600.0
+          }
+        ],
+        "subtotal": 2400.0,
+        "tax_amount": 198.0,
+        "total_amount": 2598.0
+      }
+    },
+    {
+      "filename": "eval_10_greenleaf_grocers.png",
+      "layout": "thermal_receipt",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Greenleaf Fresh Mart",
+        "invoice_date": "2026-11-25",
+        "invoice_number": "GFM-4082",
+        "tax_id": null,
+        "line_items": [
+          {
+            "description": "Organic Basmati Rice 5kg",
+            "quantity": 1.0,
+            "unit_price": 540.0,
+            "total": 540.0
+          },
+          {
+            "description": "Cold Pressed Groundnut Oil",
+            "quantity": 2.0,
+            "unit_price": 320.0,
+            "total": 640.0
+          },
+          {
+            "description": "Farm Fresh Apples 2kg",
+            "quantity": 1.0,
+            "unit_price": 260.0,
+            "total": 260.0
+          },
+          {
+            "description": "Almonds Pack 500g",
+            "quantity": 1.0,
+            "unit_price": 460.0,
+            "total": 460.0
+          },
+          {
+            "description": "Reusable Bag Credit",
+            "quantity": null,
+            "unit_price": null,
+            "total": -100.0
+          }
+        ],
+        "subtotal": 1800.0,
+        "tax_amount": 90.0,
+        "total_amount": 1890.0
+      }
+    },
+    {
+      "filename": "eval_11_velvet_roasters.png",
+      "layout": "wholesale_ledger",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Velvet Bean Coffee Roasters",
+        "invoice_date": "2026-06-14",
+        "invoice_number": "VBR-2026-098",
+        "tax_id": "36AAACW3775F1Z9",
+        "line_items": [
+          {
+            "description": "Single Origin Arabica 1kg",
+            "quantity": 6.0,
+            "unit_price": 950.0,
+            "total": 5700.0
+          },
+          {
+            "description": "Espresso Blend 1kg",
+            "quantity": 4.0,
+            "unit_price": 800.0,
+            "total": 3200.0
+          },
+          {
+            "description": "Commercial Paper Filters",
+            "quantity": 5.0,
+            "unit_price": 280.0,
+            "total": 1400.0
+          },
+          {
+            "description": "Bulk Roaster Discount",
+            "quantity": 1.0,
+            "unit_price": -300.0,
+            "total": -300.0
+          }
+        ],
+        "subtotal": 10000.0,
+        "tax_amount": 1800.0,
+        "total_amount": 11800.0
+      }
+    },
+    {
+      "filename": "eval_12_kaveri_textiles.png",
+      "layout": "classic_boxed",
+      "is_noisy": false,
+      "expected_valid": true,
+      "expected_issues": [],
+      "ground_truth": {
+        "vendor_name": "Kaveri Handloom Textiles",
+        "invoice_date": "2026-11-29",
+        "invoice_number": "KHT-7731",
+        "tax_id": "29AAACF4321H1Z7",
+        "line_items": [
+          {
+            "description": "Pure Cotton Kurta Fabric (m)",
+            "quantity": 5.0,
+            "unit_price": 245.5,
+            "total": 1227.5
+          },
+          {
+            "description": "Handwoven Silk Stole",
+            "quantity": 2.0,
+            "unit_price": 850.25,
+            "total": 1700.5
+          },
+          {
+            "description": "Linen Table Runner",
+            "quantity": 1.0,
+            "unit_price": 672.0,
+            "total": 672.0
+          }
+        ],
+        "subtotal": 3600.0,
+        "tax_amount": 180.0,
+        "total_amount": 3780.0
+      }
+    },
+    {
+      "filename": "eval_13_noisy_math_error.png",
+      "layout": "thermal_receipt",
+      "is_noisy": true,
+      "expected_valid": false,
+      "expected_issues": [
+        "math_mismatch",
+        "thermal_skew_speckle"
+      ],
+      "ground_truth": {
+        "vendor_name": "Express Auto Spares",
+        "invoice_date": "2026-11-10",
+        "invoice_number": "EAS-3309",
+        "tax_id": "27AABCA9988K1Z3",
+        "line_items": [
+          {
+            "description": "Synthetic Engine Oil 4L",
+            "quantity": 1.0,
+            "unit_price": 850.0,
+            "total": 850.0
+          },
+          {
+            "description": "Oil Filter Cartridge",
+            "quantity": 1.0,
+            "unit_price": 250.0,
+            "total": 250.0
+          },
+          {
+            "description": "Washer Fluid 1L",
+            "quantity": 1.0,
+            "unit_price": 100.0,
+            "total": 100.0
+          }
+        ],
+        "subtotal": 1200.0,
+        "tax_amount": 216.0,
+        "total_amount": 1516.0
+      }
+    },
+    {
+      "filename": "eval_14_noisy_bad_gstin.png",
+      "layout": "classic_boxed",
+      "is_noisy": true,
+      "expected_valid": false,
+      "expected_issues": [
+        "invalid_tax_id",
+        "scanline_low_contrast"
+      ],
+      "ground_truth": {
+        "vendor_name": "Vanguard Electricals",
+        "invoice_date": "2026-10-08",
+        "invoice_number": "VE-2026-619",
+        "tax_id": "29ABCDE1234F1X5",
+        "line_items": [
+          {
+            "description": "MCB Circuit Breaker 32A",
+            "quantity": 4.0,
+            "unit_price": 450.0,
+            "total": 1800.0
+          },
+          {
+            "description": "Copper Armoured Cable 20m",
+            "quantity": 1.0,
+            "unit_price": 2200.0,
+            "total": 2200.0
+          },
+          {
+            "description": "Modular Switch Plate",
+            "quantity": 5.0,
+            "unit_price": 200.0,
+            "total": 1000.0
+          }
+        ],
+        "subtotal": 5000.0,
+        "tax_amount": 900.0,
+        "total_amount": 5900.0
+      }
+    },
+    {
+      "filename": "eval_15_noisy_future_date.png",
+      "layout": "modern_corporate",
+      "is_noisy": true,
+      "expected_valid": false,
+      "expected_issues": [
+        "future_date",
+        "blur_smudge_skew"
+      ],
+      "ground_truth": {
+        "vendor_name": "Solstice Events & Catering",
+        "invoice_date": "2028-04-15",
+        "invoice_number": "SEC-2028-012",
+        "tax_id": "27AABCU9603R1ZV",
+        "line_items": [
+          {
+            "description": "Conference AV Package",
+            "quantity": 1.0,
+            "unit_price": 15000.0,
+            "total": 15000.0
+          },
+          {
+            "description": "Executive Lunch Buffet",
+            "quantity": 25.0,
+            "unit_price": 600.0,
+            "total": 15000.0
+          }
+        ],
+        "subtotal": 30000.0,
+        "tax_amount": 5400.0,
+        "total_amount": 35400.0
+      }
+    }
+  ]
+}
